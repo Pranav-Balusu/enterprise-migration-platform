@@ -1,5 +1,3 @@
 fastapi
 uvicorn[standard]
-pydantic
-pytest
-httpx
+pydantic>=2.7,<3
