@@ -39,3 +39,12 @@ htmlcov/
 # Temporary files
 tmp/
 temp/
+
+.env
+var/
+
+.env
+var/
+
+.env
+var/
