@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; }
+body { font: 15px system-ui, sans-serif; max-width: 70rem; margin: auto; padding: 1rem; }
+#cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+.card { border: 1px solid #8886; border-radius: 8px; padding: .8rem 1.2rem; }
+.card b { display: block; font-size: 1.8rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #8884; padding: .4rem; text-align: left; vertical-align: top; }
+pre { border: 1px solid #8886; padding: .6rem; white-space: pre-wrap; }
+button, input { font: inherit; padding: .3rem .6rem; }
