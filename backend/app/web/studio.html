@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversion Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/studio.css">
+</head>
+<body>
+  <h1>Conversion Studio</h1>
+  <label>Access key <input id="key" type="password" autocomplete="off"></label>
+  <label>Conversion type
+    <select id="mode"><option value="erp">ERP to ODW query</option>
+      <option value="qlik">QlikView to Power BI</option></select>
+  </label>
+  <p id="message" role="status"></p>
+
+  <section id="erp">
+    <h2>1. Set up once</h2>
+    <label>Workspace name <input id="workspace" value="myorg"></label>
+    <button id="open">Load saved</button>
+    <label>Source database <select id="source_dialect"><option>tsql</option><option>oracle</option>
+      <option>mysql</option><option>postgres</option></select></label>
+    <label>Warehouse database <select id="target_dialect"><option>postgres</option>
+      <option>snowflake</option><option>bigquery</option><option>tsql</option></select></label>
+    <label>Source default schema <input id="default_schema" value="dbo"></label>
+    <label>Warehouse default schema <input id="target_default_schema" value="odw"></label>
+    <label>Source CREATE TABLE statements <textarea id="source_ddl"></textarea></label>
+    <label>Warehouse CREATE TABLE statements <textarea id="target_ddl"></textarea></label>
+    <label>View definitions (optional) <textarea id="views_sql"></textarea></label>
+    <label>Procedure definitions, separated by GO (optional)
+      <textarea id="procedures_sql"></textarea></label>
+    <button id="save">Save and suggest mappings</button>
+    <h2>2. Check mappings</h2>
+    <p>One per line: source_table,source_column,target_table,target_column</p>
+    <textarea id="mappings"></textarea>
+    <button id="approve">Approve these mappings</button>
+    <h2>3. Convert a query</h2>
+    <textarea id="query"></textarea>
+    <button id="convert">Convert</button>
+    <pre id="result"></pre>
+  </section>
+
+  <section id="qlik" hidden>
+    <h2>1. Choose the QlikView -prj folder</h2>
+    <label>Project name <input id="project" value="sales"></label>
+    <input id="folder" type="file" webkitdirectory multiple>
+    <button id="analyze">Analyse</button>
+    <div id="review" hidden>
+      <h2>2. Review</h2>
+      <button id="json">Download intermediate JSON</button>
+      <pre id="report"></pre>
+      <h2>3. Generate Power BI project</h2>
+      <label>Folder on your PC that holds the CSV data files
+        <input id="data_folder" placeholder="C:\data\sales"></label>
+      <div id="types"></div>
+      <label><input id="consent" type="checkbox"> I reviewed the report and want to generate</label>
+      <button id="generate">Generate and download</button>
+    </div>
+  </section>
+  <script src="/static/studio.js"></script>
+</body>
+</html>

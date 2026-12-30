@@ -28,11 +28,11 @@ from ..storage.artifact_store import LocalArtifactStore
 OUTPUT = Path("var/powerbi")
 
 
-def _conversion(number, language, status, text, warnings, unsupported):
+def _conversion(number, expression_id, language, status, text, warnings, unsupported):
     confidence = {"converted": 0.6 if warnings else 0.9, "partial": 0.5}.get(status, 0.0)
     return Conversion(
         conversion_id=f"conv-{number}",
-        expression_id=f"expr-{number}",
+        expression_id=expression_id,
         target_language=language,
         status=ConversionStatus(status),
         origin=Origin.RULE,
@@ -55,15 +55,17 @@ def build(script_path: Path, measures_path: Path, project: str):
 
     def record(name, language, source, target, status, text, warnings, problems, used):
         number = len(expressions) + 1
+        kind = "measure" if language is Language.QLIK_EXPRESSION else "load"
+        key = f"{kind}:{name}" if kind == "measure" else f"load:{number}"
         expressions.append(
             Expression(
-                expression_id=f"expr-{number}",
+                expression_id=key,
                 language=language,
                 source_text=source,
                 inputs=tuple(ColumnRef(table_id=t, column=c) for t, c in used),
             )
         )
-        conversions.append(_conversion(number, target, status, text, warnings, problems))
+        conversions.append(_conversion(number, key, target, status, text, warnings, problems))
         report.extend([f"## {name}: {status}", "", "Original:", ""])
         report.extend([*(f"    {line}" for line in source.splitlines()), ""])
         if text:

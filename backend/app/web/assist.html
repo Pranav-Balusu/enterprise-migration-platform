@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Query Converter</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/studio.css">
+</head>
+<body>
+  <h1>ERP to ODW Query Converter</h1>
+  <p><a href="/studio">QlikView to Power BI and other tools</a></p>
+  <label>Access key <input id="key" type="password" autocomplete="off"></label>
+  <label>Organisation <input id="name" value="myorg"></label>
+  <details>
+    <summary>Load organisation knowledge (once)</summary>
+    <label>mappings.csv <input id="mappings" type="file" accept=".csv"></label>
+    <label>columns.csv <input id="columns" type="file" accept=".csv"></label>
+    <label>View and procedure files <input id="definitions" type="file" accept=".sql" multiple>
+    </label>
+    <button id="save">Save knowledge</button>
+  </details>
+  <label>ERP query <textarea id="query"></textarea></label>
+  <div id="questions"></div>
+  <button id="convert">Convert</button>
+  <p id="message" role="status"></p>
+  <pre id="units"></pre>
+  <label>Draft ODW query (edit after checking) <textarea id="result"></textarea></label>
+  <button id="approve">I verified this query: approve</button>
+  <script src="/static/assist.js"></script>
+</body>
+</html>

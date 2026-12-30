@@ -24,12 +24,19 @@ def _condition(node) -> str:
     raise Unsupported("WHERE clause is more than simple field comparisons")
 
 
-def to_m(load: LoadStatement) -> str:
+_M_TYPES = {"text": "type text", "integer": "Int64.Type", "decimal": "type number",
+            "date": "type date"}
+
+
+def to_m(load: LoadStatement, types: dict[str, str] | None = None, folder: str = "") -> str:
     """Raise Unsupported rather than emit a query that silently drops a filter."""
     if load.problem:
         raise Unsupported(load.problem)
+    path = load.path
+    if folder:
+        path = folder.rstrip("\\/") + "\\" + path.replace("\\", "/").split("/")[-1]
     steps = [
-        f'Source = Csv.Document(File.Contents({_text(load.path)}), '
+        f'Source = Csv.Document(File.Contents({_text(path)}), '
         '[Delimiter=",", Encoding=65001])',
         "Headers = Table.PromoteHeaders(Source)",
     ]
@@ -44,4 +51,8 @@ def to_m(load: LoadStatement) -> str:
     if renames:
         steps.append(f"Renamed = Table.RenameColumns({last}, {{{renames}}})")
         last = "Renamed"
+    if types:
+        pairs = ", ".join(f"{{{_text(c)}, {_M_TYPES[t]}}}" for c, t in types.items())
+        steps.append(f'Typed = Table.TransformColumnTypes({last}, {{{pairs}}}, "en-US")')
+        last = "Typed"
     return "let\n    " + ",\n    ".join(steps) + f"\nin\n    {last}\n"
