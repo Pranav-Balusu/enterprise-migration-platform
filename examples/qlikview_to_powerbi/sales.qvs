@@ -1,0 +1,11 @@
+// Sample QlikView load script
+Sales:
+LOAD OrderID, CustomerID, Amount, Year
+FROM [data/sales.csv] (txt, utf8, embedded labels, delimiter is ',')
+WHERE Amount > 0;
+
+Customers:
+LOAD CustomerID, cust_region AS Region
+FROM [data/customers.csv] (txt, utf8, embedded labels, delimiter is ',');
+
+SET vTarget = 1000;

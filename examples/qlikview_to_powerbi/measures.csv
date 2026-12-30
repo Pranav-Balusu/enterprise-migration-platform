@@ -1,0 +1,7 @@
+name,expression
+Total Sales,Sum(Amount)
+Orders,Count(DISTINCT OrderID)
+Average Order,Sum(Amount) / Count(DISTINCT OrderID)
+Sales 2025,"Sum({<Year={2025}>} Amount)"
+South Sales,"Sum(If(Amount > 100, Amount, 0))"
+Over Target,"Sum(Amount) - $(vTarget)"
